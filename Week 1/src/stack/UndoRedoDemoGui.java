@@ -7,7 +7,7 @@ import java.awt.*;
 import java.util.Stack;
 
 public class UndoRedoDemoGui extends JFrame {
-
+    //TODO REDO AND UNDO TO WHOLE SENTENCES AND WORDS RATHER THAN SINGLE CHARACTERS
     private JTextArea textArea;
     private JButton undoBtn, redoBtn;
 
