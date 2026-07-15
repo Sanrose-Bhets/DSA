@@ -16,7 +16,7 @@ public class BankTokenSystem extends JFrame {
 
     private JEditorPane waitingPane;
 
-    private MyQueue<Customer> queue = new MyQueue<>();
+    private MyQueue<Customer> queue=new MyQueue<>();
 
 
 
@@ -61,13 +61,19 @@ public class BankTokenSystem extends JFrame {
     }
 
     private void generateToken() {
-        Customer customer = new Customer(nextToken);
+        Customer customer=new Customer(nextToken);
         queue.enqueue(customer);
-
-
+        JOptionPane .showMessageDialog(this,"Your token number is"+nextToken);
+        nextToken++;
+        refreshDisplay();
     }
 
     private void callNextCustomer() {
+        Customer customer=queue.dequeue();
+        if(customer==null){
+            JOptionPane.showMessageDialog(this,"No customer in queue");
+            return;
+        }
 
 
         currentTokenLabel.setText(
